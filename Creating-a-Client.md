@@ -25,3 +25,52 @@ Now that you have a client, start using it:
 ``` java
 client.listUsers()
 ```
+
+## Additional Properties
+
+Configuration values are discovered in a hierarchical manor (where each layer can overwrite the previous)
+1.) default values
+2.) classpath:okta.yaml
+3.) ~/.okta/okta.yaml
+4.) Environment variables
+5.) System properties
+6.) Programmatically
+
+### Okta.yaml Reference:
+
+``` yaml
+okta:
+  client:
+    token: <string>
+    orgUrl: <string>
+    connectionTimeout: <int>
+    proxy:
+      port: <int>
+      host: <string>
+      username: <string>
+      password: <string>
+```
+
+### System Property Reference:
+
+``` ini
+okta.client.token: <string>
+okta.client.orgUrl: <string>
+okta.client.connectionTimeout: <int>
+okta.client.proxy.port: <int>
+okta.client.proxy.host: <string>
+okta.client.proxy.username: <string>
+okta.client.proxy.password: <string>
+```
+
+### Environment Variables Reference:
+
+``` ini
+OKTA_CLIENT_TOKEN: <string>
+OKTA_CLIENT_ORGURL: <string>
+OKTA_CLIENT_CONNECTIONTIMEOUT: <int>
+OKTA_CLIENT_PROXY_PORT: <int>
+OKTA_CLIENT_PROXY_HOST: <string>
+OKTA_CLIENT_PROXY_USERNAME: <string>
+OKTA_CLIENT_PROXY_PASSWORD: <string>
+```
