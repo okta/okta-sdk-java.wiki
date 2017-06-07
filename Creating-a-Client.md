@@ -43,7 +43,7 @@ okta:
   client:
     token: <string>
     orgUrl: <string>
-    connectionTimeout: <int - # of seconds>
+    connectionTimeout: <int> # of seconds
     proxy:
       port: <int>
       host: <string>
@@ -56,7 +56,7 @@ okta:
 ``` ini
 okta.client.token: <string>
 okta.client.orgUrl: <string>
-okta.client.connectionTimeout: <int - # of seconds>
+okta.client.connectionTimeout: <int> # of seconds
 okta.client.proxy.port: <int>
 okta.client.proxy.host: <string>
 okta.client.proxy.username: <string>
@@ -68,7 +68,7 @@ okta.client.proxy.password: <string>
 ``` ini
 OKTA_CLIENT_TOKEN: <string>
 OKTA_CLIENT_ORGURL: <string>
-OKTA_CLIENT_CONNECTIONTIMEOUT: <int - # of seconds>
+OKTA_CLIENT_CONNECTIONTIMEOUT: <int> # of seconds
 OKTA_CLIENT_PROXY_PORT: <int>
 OKTA_CLIENT_PROXY_HOST: <string>
 OKTA_CLIENT_PROXY_USERNAME: <string>
