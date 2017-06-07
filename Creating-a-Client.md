@@ -29,12 +29,12 @@ client.listUsers()
 ## Additional Properties
 
 Configuration values are discovered in a hierarchical manor (where each layer can overwrite the previous)
-1.) default values
-2.) classpath:okta.yaml
-3.) ~/.okta/okta.yaml
-4.) Environment variables
-5.) System properties
-6.) Programmatically
+1. default values
+2. classpath:okta.yaml
+3. ~/.okta/okta.yaml
+4. Environment variables
+5. System properties
+6. Programmatically
 
 ### okta.yaml Reference:
 
