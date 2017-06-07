@@ -119,6 +119,16 @@ chmod go-rwx $HOME/.m2/settings.xml
 
     After you `Confirm` the `Release`, that's it - the artifacts will be propagated to Maven central.  The sync time usually takes about 2 to 3 hours to make the artifacts available to the world.
 
+4.  Push the new tag
+
+    Since the actual release process requires a manual button push (at least at this point), we cannot push the release tag to Github until we officially release the binaries.
+    ``` bash
+    git push origin <tag-name>
+    ```
+5.  Push changes to master
+
+    Currently the 'master' branch is protected, so a PR will need to be created to push the two Maven release plugin commits.
+
 ## Post Release
 
 Project Documentation update is now fully automated.
