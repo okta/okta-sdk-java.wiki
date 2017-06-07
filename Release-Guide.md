@@ -187,24 +187,6 @@ You may find that days or even weeks after a release has been done, that a hotfi
 4. `git tag -d <TAG_NAME>` (same as above): removes local tag
 5. Start over: your local branch has diverged from origin, so you need to start from scratch now checking out a new fresh copy of the SDK.
 
-## The manual way
-
-In the Java SDK project, make note of the commit BEFORE the release commits. Also make note of the release tag.
-
-[![rollback][1]][1]
-  [1]: images/StormpathRollback.png
-
-In this case, it's `dac4d48` and `okta-sdk-root-1.0.RC5.1`.
-
-Execute the following:
-
-```bash
-git tag -d <tag name> # delete the local tag
-git push origin :refs/tags/<tag name> # delete the remote tag
-git reset --hard <commit hash prior to release>
-git push --force origin master
-```
-
 ## Troubleshooting
 
 ### During `release:perform`
