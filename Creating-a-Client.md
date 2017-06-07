@@ -36,7 +36,7 @@ Configuration values are discovered in a hierarchical manor (where each layer ca
 5.) System properties
 6.) Programmatically
 
-### Okta.yaml Reference:
+### okta.yaml Reference:
 
 ``` yaml
 okta:
