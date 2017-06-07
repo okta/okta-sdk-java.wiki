@@ -119,11 +119,10 @@ chmod go-rwx $HOME/.m2/settings.xml
 
     After you `Confirm` the `Release`, that's it - the artifacts will be propagated to Maven central.  The sync time usually takes about 2 to 3 hours to make the artifacts available to the world.
 
-4.  Push the new tag
+4.  Push tag, publish javadoc, and send notification
 
-    Since the actual release process requires a manual button push (at least at this point), we cannot push the release tag to Github until we officially release the binaries.
     ``` bash
-    git push origin <tag-name>
+    ./src/ci/finalize-release.sh
     ```
 5.  Push changes to master
 
