@@ -1,0 +1,51 @@
+Snapshot Builds
+---------------
+
+If you want to consume SNAPSHOT versions of the Okta Java SDK, you can pick them on oss.sonatype.org.  Take a look at the [Sonatype OSSRH usage guide](http://central.sonatype.org/pages/ossrh-guide.html#ossrh-usage-notes).
+
+If you want to build or contribute, keep reading.
+
+Local Builds
+------------
+
+If you want to build locally, simply clone the project and run `mvn install` (just like any other Maven based project).
+
+A few things to note:
+- The default build will also include running Integration Tests that require a connection to a live server
+  - You can skip the ITs by adding `-DskipITs` the command line.
+  - To run the ITs you can simply configure the build with an `~/.okta/okta.yaml` file, environment variables, or Java system properties. See [Client properties references](Creating-a-Client#additional-properties).
+- Before submitting a Pull Request it is recommended you run a `mvn clean install -Pci` build.  This include a Findbugs/Findbugs Sec, PMD checks, and license header checks.
+
+CI Builds
+---------
+
+This project uses [Travis-CI](https://travis-ci.org/okta/okta-sdk-java), which means the CI builds are defined in the [`.travis.yml`](https://github.com/okta/okta-sdk-java/blob/master/.travis.yml).
+
+### There are four types of builds CI builds
+
+1. Nightly CRON Job
+    Simply runs a [OWASP dependency check](https://www.owasp.org/index.php/OWASP_Dependency_Check)
+    **NOTE:** Due to the nature of this scan, false positives are detected, so a failing build may just require an suppression setting in `src/owasp-suppression.xml`
+
+2. Pull Request from outside this repository
+    ITs will be skip as Travis secrets are NOT included for branches outside of this repository
+
+3. Pull Requests from within this repository
+    ITs will be run, this is equivalent to running a `-Pci` build mentioned above
+
+4. Master builds
+    Once a PR or other push happens to master a SNAPSHOTs are published to oss.sonatype.org, and javadocs are published to: https://developer.okta.com/okta-sdk-java/development/apidocs/
+
+#### CI Environment Variables
+
+NOTE these environment variables are ONLY available for pull requests made from with this repository
+
+OSSRH_USERNAME - oss.sonatype.org username/keyId
+OSSRH_SECRET - oss.sonatype.org password/apiToken
+OKTA_CLIENT_ORGURL - The org URL of the Okta tenant used for ITs
+OKTA_CLIENT_TOKEN - The API token associated with the Okta tenant used for the ITs
+
+Misc
+----
+
+For information on how to perform a release, see the [Release Guide](Release-Guide).
