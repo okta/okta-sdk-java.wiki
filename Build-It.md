@@ -40,10 +40,10 @@ This project uses [Travis-CI](https://travis-ci.org/okta/okta-sdk-java), which m
 
 NOTE these environment variables are ONLY available for pull requests made from with this repository
 
-OSSRH_USERNAME - oss.sonatype.org username/keyId
-OSSRH_SECRET - oss.sonatype.org password/apiToken
-OKTA_CLIENT_ORGURL - The org URL of the Okta tenant used for ITs
-OKTA_CLIENT_TOKEN - The API token associated with the Okta tenant used for the ITs
+- `OSSRH_USERNAME` - oss.sonatype.org username/keyId
+- `OSSRH_SECRET` - oss.sonatype.org password/apiToken
+- `OKTA_CLIENT_ORGURL` - The org URL of the Okta tenant used for ITs
+- `OKTA_CLIENT_TOKEN` - The API token associated with the Okta tenant used for the ITs
 
 Misc
 ----
