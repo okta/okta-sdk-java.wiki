@@ -26,7 +26,7 @@ Now that you have a client, start using it:
 client.listUsers()
 ```
 
-## Additional Properties
+## Configuration
 
 Configuration values are discovered in a hierarchical manor (where each layer can overwrite the previous)
 
