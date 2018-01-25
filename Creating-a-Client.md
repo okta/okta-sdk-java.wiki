@@ -29,12 +29,21 @@ client.listUsers()
 ## Additional Properties
 
 Configuration values are discovered in a hierarchical manor (where each layer can overwrite the previous)
-1. default values
-2. classpath:okta.yaml
-3. ~/.okta/okta.yaml
-4. Environment variables
-5. System properties
-6. Programmatically
+
+1. `classpath:com/okta/sdk/config/okta.yaml`
+1. `classpath:okta.yaml`
+1. `$HOME/.okta/okta.yaml`
+1. Environment Variables (with dot notation converted to uppercase + underscores)
+1. JVM System Properties
+1. Programmatically i.e. `Clients.builder()`
+
+### Spring Configuration
+
+If you are using the [Okta Spring Boot Starter](/okta/okta-spring-boot) configuration properties are loaded via Spring's environment in this order: 
+
+1. `$HOME/.okta/okta.yaml`
+1. `$HOME/.okta/okta.yml`
+1. Standard [Spring Boot External Config](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html) resolution
 
 ### okta.yaml Reference:
 
