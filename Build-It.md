@@ -16,6 +16,29 @@ A few things to note:
   - To run the ITs you can simply configure the build with an `~/.okta/okta.yaml` file, environment variables, or Java system properties. See [Client properties references](Creating-a-Client#additional-properties).
 - Before submitting a Pull Request it is recommended you run a `mvn clean install -Pci` build.  This include a Findbugs/Findbugs Sec, PMD checks, and license header checks.
 
+### Running the ITs
+
+In order to run the ITs against your Okta Organization, you need to setup enable Factor support and add a hand full of custom properties to the default User profile.
+
+#### Factors
+
+Log into your Okta admin console select: **Security** -> **Multifactor** -> **Factor Types**. Enable all of the factors that do NOT have a **Configure** button.  After saving your factor list should look like this:
+
+TODO: add image here
+
+#### Custom User Profile
+
+While in your Okta admin console select: **Directory** -> **Profile Editor**, select **Okta** from the left nav, then click the **Profile** button. Add the following properties:
+
+- customNumber
+- customBoolean
+- customInteger
+- customStringArray
+- customNumberArray
+- customIntegerArray
+
+TODO: add image here
+
 CI Builds
 ---------
 
