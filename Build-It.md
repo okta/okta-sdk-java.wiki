@@ -24,7 +24,7 @@ In order to run the ITs against your Okta Organization, you need to setup enable
 
 Log into your Okta admin console select: **Security** -> **Multifactor** -> **Factor Types**. Enable all of the factors that do NOT have a **Configure** button.  After saving your factor list should look like this:
 
-TODO: add image here
+[[images/enable-factors.png]]
 
 #### Custom User Profile
 
@@ -37,7 +37,7 @@ While in your Okta admin console select: **Directory** -> **Profile Editor**, se
 - customNumberArray
 - customIntegerArray
 
-TODO: add image here
+[[images/custom-properties.png]]
 
 CI Builds
 ---------
