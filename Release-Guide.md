@@ -90,6 +90,9 @@ chmod go-rwx $HOME/.m2/settings.xml
 
 3. Ensure all changes that are to be released (including changelog edits) have been committed to the Java SDK's release branch and that the [Travis CI project status](https://travis-ci.org/okta/okta-sdk-java) representing those changes reports no errors whatsoever.
 
+4. Do a dry run to see if the release environment is set correctly.
+`mvn release:prepare -DdryRun=true`
+
 ## Perform the Release
 
 1. After the above prerequisites have been satisfied and you have performed the pre-release verification, run the following on the command line:
