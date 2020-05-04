@@ -85,16 +85,14 @@ chmod go-rwx $HOME/.m2/settings.xml
 
 *Note*: Occasionally, a minor version release needs to be done after new PRs have been merged to the release branch (e.g. 1.1.x). Follow the instructions [here](#minor-version-release-after-master-merge) to get setup for that.
 
-1. Ensure all changes for the version being released have been represented in the project's top-level `changelog.md` file in a section named after the version, listing the changes associated with the release.  No release should be published without appropriate change log entries!
+1. Ensure the [Project Documentation](https://github.com/okta/okta-sdk-java/blob/master/README.md) has been updated to document all new features and/or fixes. You will need to cut and push a new release of the documentation after you publish the Java SDK release.
 
-    The new section should be written in a feature branch and then those changes should be merged into the release branch right before you perform the release.
+2. Ensure all changes that are to be released (including changelog edits) have been committed to the Java SDK's release branch and that the [Travis CI project status](https://travis-ci.org/okta/okta-sdk-java) representing those changes reports no errors whatsoever.
 
-2. Ensure the [Project Documentation](https://github.com/okta/okta-sdk-java/blob/master/README.md) has been updated to document all new features and/or fixes. You will need to cut and push a new release of the documentation after you publish the Java SDK release.
-
-3. Ensure all changes that are to be released (including changelog edits) have been committed to the Java SDK's release branch and that the [Travis CI project status](https://travis-ci.org/okta/okta-sdk-java) representing those changes reports no errors whatsoever.
-
-4. Do a dry run to see if the release environment is setup correctly.
-`mvn release:prepare -DdryRun=true`
+3. Do a dry run to verify if the release environment is setup correctly.
+```bash
+mvn release:prepare -DdryRun=true
+```
 
 ## Perform the Release
 
@@ -114,7 +112,7 @@ chmod go-rwx $HOME/.m2/settings.xml
 
     This is a really nice safety net: if there is any error at all the final versioned artifacts do not 'leak' into Maven Central, where they could be used by end-users.  Only after you've ensured the release was 'clean' and that the artifacts were built as expected, and all is well, then we release the artifacts to the world.
 
-3.  Release of the artifacts to the world - the artifacts will be propagated to Maven central repository.  The sync time usually takes about 2 to 3 hours to make the artifacts available to the world.
+3.  Release of the artifacts to the world - the artifacts will be propagated to Maven central repository. The sync time usually takes about 2 to 3 hours to make the artifacts available to the world.
 
 ## Post Release
 
@@ -124,15 +122,15 @@ Project Documentation update is now fully automated.
 
 - If necessary, create a branch for the next version (e.g. 1.1.x) from the release tag.
 
-### 2. Email the Okta DevEx Team
+### 2. Email the Okta DevEx Team (`mailto:eng_devex@okta.com`)
 
-Notify them about the release.  The email should contain the following:
+Notify them about the release. The email should contain the following information at the minimum:
 
 1. A link to the specific section in the specific _tagged release_'s `changelog.md` file, e.g. [https://github.com/okta/okta-sdk-java/blob/okta-sdk-root-1.1.0/changelog.md#110](https://github.com/okta/okta-sdk-java/blob/okta-sdk-root-1.1.0/changelog.md#110).  Notice that this URL points to a specific section of a specific file in a tagged release.  This guarantees that this link will always work because the tag will never be changed/removed - we keep tags permanent.  If you were to link to the `HEAD` version of the doc, it is possible that the link would break in the future.  This way, we ensure that whatever link marketing uses to notify Okta end-users will always work in the future (e.g. in blog articles, etc).
 2. A link to the previously-verified project documentation, e.g. [https://developer.okta.com/okta-sdk-java/](https://developer.okta.com/okta-sdk-java/).
 3. A link to the GitHub milestone containing all issues that were resolved for the release, e.g. [https://github.com/okta/okta-sdk-java/issues?utf8=%E2%9C%93&q=milestone%3A1.1.0%20is%3Aclosed%20is%3Aissue](https://github.com/okta/okta-sdk-java/issues?utf8=%E2%9C%93&q=milestone%3A1.1.0%20is%3Aclosed%20is%3Aissue)
 
-Example email template:
+Sample email template:
 
     Subject: Okta Java SDK x.x.x Released!
     
