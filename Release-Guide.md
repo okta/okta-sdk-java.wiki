@@ -170,6 +170,12 @@ You may find that days or even weeks after a release has been done, that a hotfi
 4. `git tag -d <TAG_NAME>` (same as above): removes local tag
 5. Start over: your local branch has diverged from origin, so you need to start from scratch now checking out a new fresh copy of the SDK.
 
+## Post Deploy Verification
+
+1. Ensure that the Javadocs have been published to site at https://okta.github.io/okta-sdk-java/ & https://developer.okta.com/okta-sdk-java/. This may not be immediately reflected though.
+
+2. Visit https://github.com/okta/okta-sdk-java/tree/<released-tag> and ensure that the 'maven-central' label reflects the released tag version. Again, this will be not be reflected immediately and you have to wait for 2 to 3 hours for this to be synchronized.
+
 ## Troubleshooting
 
 ### During `release:perform`
