@@ -122,7 +122,13 @@ Project Documentation update is now fully automated.
 
 - If necessary, create a branch for the next version (e.g. 1.1.x) from the release tag.
 
-### 2. Email Okta DevEx Engineering Team (eng_devex@okta.com)
+### 2. Sanity Checks
+
+- Ensure that the Javadocs have been published to site at https://okta.github.io/okta-sdk-java/ & https://developer.okta.com/okta-sdk-java/. This may not be immediately reflected though.
+
+- Visit https://github.com/okta/okta-sdk-java/tree/<released-tag> and ensure that the 'maven-central' label reflects the released tag version. Again, this will be not be reflected immediately and you have to wait for 2 to 3 hours for this to be synchronized.
+
+### 3. Email Okta DevEx Engineering Team (eng_devex@okta.com)
 
 Notify them about the release. The email should contain the following information:
 
@@ -169,12 +175,6 @@ You may find that days or even weeks after a release has been done, that a hotfi
 3. `git push --delete origin <TAG_NAME>` (usually something like `okta-sdk-root-XX`, where XX is the release version)
 4. `git tag -d <TAG_NAME>` (same as above): removes local tag
 5. Start over: your local branch has diverged from origin, so you need to start from scratch now checking out a new fresh copy of the SDK.
-
-## Post Deploy Verification
-
-1. Ensure that the Javadocs have been published to site at https://okta.github.io/okta-sdk-java/ & https://developer.okta.com/okta-sdk-java/. This may not be immediately reflected though.
-
-2. Visit https://github.com/okta/okta-sdk-java/tree/<released-tag> and ensure that the 'maven-central' label reflects the released tag version. Again, this will be not be reflected immediately and you have to wait for 2 to 3 hours for this to be synchronized.
 
 ## Troubleshooting
 
