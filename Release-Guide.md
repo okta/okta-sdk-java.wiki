@@ -11,12 +11,12 @@ This project is released to Maven Central according to the [Sonatype OSS Maven R
 - You have [created a Sonatype OSS issues account](https://issues.sonatype.org/secure/Signup!default.jspa)
 - You have [created an issue](https://issues.sonatype.org/projects/OSSRH) requesting deploy permissions for the Okta Java SDK and that account has been granted release permissions to the Sonatype OSS repository for Okta.
   - The `Project` for the Jira issue you create on Sonatype is `Community Support - Open Source Project Repository Hosting (OSSRH)`.
-  - The `Issue Type` should be set to `New Project`
+  - The `Issue Type` should be set to `New Project`.
   - For the `Summary` field, enter: `requesting deploy rights for com.okta groupId`
-  - The `Group Id` field should be set to `com.okta`
-  - The `Project URL` and `SCM url` fields should both be set to `https://github.com/okta/okta-sdk-java`
-  - The `username` field should be username you created for your sonatype account
-  - To speed things up you could also send an email to `Joel Orlina` requesting him to authorize the petition in the issue. Make sure you include the link to the Sonatype Jira issue you created.
+  - The `Group Id` field should be set to `com.okta`.
+  - The `Project URL` and `SCM url` fields should both be set to `https://github.com/okta/okta-sdk-java`.
+  - The `username` field should be username you created for your sonatype account.
+  - To speed things up, you could also send an email to `Joel Orlina` requesting him to authorize the petition in the issue. Make sure you include the link to the Sonatype Jira issue you created.
   - Note: It can take a few days for your request to be approved.
 
   - If you do not yet have permissions and you believe you should, [open a GitHub Issue and request it](https://github.com/okta/okta-sdk-java/issues) and we'll work with Sonatype to grant you those permissions if you should have them.
@@ -77,6 +77,9 @@ chmod go-rwx $HOME/.m2/settings.xml
     <!-- any others: -->
 </activeProfiles>
 ```
+
+- Upload your SSH public key to GitHub. If you do not have a SSH public key yet, generate one by following the steps at https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key.
+- Visit https://github.com/settings/keys and upload your SSH public key.
 
 ## Pre Release
 
