@@ -90,7 +90,7 @@ chmod go-rwx $HOME/.m2/settings.xml
 
 3. Ensure all changes that are to be released (including changelog edits) have been committed to the Java SDK's release branch and that the [Travis CI project status](https://travis-ci.org/okta/okta-sdk-java) representing those changes reports no errors whatsoever.
 
-4. Do a dry run to see if the release environment is set correctly.
+4. Do a dry run to see if the release environment is setup correctly.
 `mvn release:prepare -DdryRun=true`
 
 ## Perform the Release
@@ -111,25 +111,7 @@ chmod go-rwx $HOME/.m2/settings.xml
 
     This is a really nice safety net: if there is any error at all the final versioned artifacts do not 'leak' into Maven Central, where they could be used by end-users.  Only after you've ensured the release was 'clean' and that the artifacts were built as expected, and all is well, then we release the artifacts to the world.
 
-3.  Release the artifacts to the world by [using the Sonatype Nexus UI](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt)
-
-    In practice this really means the following:
-
-    1. Visit [https://oss.sonatype.org](https://oss.sonatype.org/index.html) and login (upper right) using the account you created as a prerequisite.
-    2. Access the 'Staging Repositories' menu item on the left
-    3. Find the `comokta-###` entry - usually at the bottom - and check it (or just search for `comokta`).
-    4. Click the `Release` button and type in a message, e.g 'releasing 0.8.1'.  Ensure the `Automatically Drop` option *is* checked and then click the `Confirm` button.
-
-    After you `Confirm` the `Release`, that's it - the artifacts will be propagated to Maven central.  The sync time usually takes about 2 to 3 hours to make the artifacts available to the world.
-
-4.  Push tag, publish javadoc, and send notification
-
-    ``` bash
-    ./src/ci/finalize-release.sh
-    ```
-5.  Push changes to master
-
-    Currently the 'master' branch is protected, so a PR will need to be created to push the two Maven release plugin commits.
+3.  Release of the artifacts to the world - the artifacts will be propagated to Maven central repository.  The sync time usually takes about 2 to 3 hours to make the artifacts available to the world.
 
 ## Post Release
 
@@ -149,21 +131,20 @@ Notify them about the release.  The email should contain the following:
 
 Example email template:
 
-    Subject: Okta Java SDK 1.0.RC5.1 Released!
+    Subject: Okta Java SDK x.x.x Released!
+    
     Body:
     
     Hi everyone,
     
-    I am pleased to announce that version 1.0.RC5.1 of the Okta Java SDK has been released!
+    I am pleased to announce that version x.x.x of the Okta Java SDK has just been released!
 
-    This is a bugfix point release that resolves 7 issues: https://github.com/okta/okta-sdk-java/issues?q=milestone%3A1.0.RC5.1+is%3Aclosed+is%3Aissue
-    Project documentation is here: http://docs.okta.com/java/product-guide/
-    Change log for 1.0.RC5.1 is here: https://github.com/okta/okta-sdk-java/blob/okta-sdk-root-1.0.RC5.1/changelog.md#10rc51
+    Project documentation: https://developer.okta.com/okta-sdk-java/
+    Change log: <<link>>
     
-    Please allow 3 to 4 hours for the release artifacts to appear in Maven Central before announcing the release to the Okta user community.
+    Please allow 3 to 4 hours for the release artifacts to appear in Maven Central repository before announcing the release to the Okta user community.
     
     Cheers,
-    
     Your Name
 
 # Minor Version Release After Master Merge
