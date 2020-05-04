@@ -7,14 +7,14 @@ This project is released to [Maven Central](https://search.maven.org/artifact/co
 - Git 2.0+ is installed (e.g. `brew install git`) 
 - Maven **3.3.9+** is installed and `mvn` is available in your `$PATH`.
 - `SSH Public Key` - If you do not have a SSH public key yet, generate one by following the steps at https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key.
-- Visit https://github.com/settings/keys and upload your SSH public key.
+- Go to https://github.com/settings/keys and upload your SSH public key.
 - The `gpg2` encryption client is installed and in your path (e.g. `brew install gpg2`).
 - You have [both created and distributed your GPG keys](http://central.sonatype.org/pages/working-with-pgp-signatures.html) (note that if you used `brew install gpg2` as recommended, the executable for these commands is `gpg2` and _not_ `gpg`).
 - You have [created a Sonatype OSS issues account](https://issues.sonatype.org/secure/Signup!default.jspa)
 - You have [created an issue](https://issues.sonatype.org/projects/OSSRH) requesting deploy permissions for the Okta Java SDK and that account has been granted release permissions to the Sonatype OSS repository for Okta.
   - The `Project` for the Jira issue you create on Sonatype is `Community Support - Open Source Project Repository Hosting (OSSRH)`.
   - The `Issue Type` should be set to `New Project`.
-  - For the `Summary` field, enter: `requesting deploy rights for com.okta groupId`
+  - For the `Summary` field, enter: `requesting deploy rights for com.okta groupId`.
   - The `Group Id` field should be set to `com.okta`.
   - The `Project URL` and `SCM url` fields should both be set to `https://github.com/okta/okta-sdk-java`.
   - The `username` field should be username you created for your sonatype account.
@@ -88,10 +88,13 @@ chmod go-rwx $HOME/.m2/settings.xml
 
 2. Ensure all changes that are to be released (including changelog edits) have been committed to the Java SDK's release branch and that the [Travis CI project status](https://travis-ci.org/okta/okta-sdk-java) representing those changes reports no errors whatsoever.
 
-3. Do a dry run to verify if the release environment is setup correctly.
+3. Execute `git status` to see if there are any unnecessary files present. If you see any release process related files (ending with .release), execute `mvn release:rollback` and clean up.
+
+4. Do a dry run to verify if the release environment is setup correctly.
 ```bash
 mvn release:prepare -DdryRun=true
 ```
+Note that this step would not produce any .release files or any other unnecessary temporary files related to release as it is just a dry run.
 
 ## Perform the Release
 
