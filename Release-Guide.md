@@ -5,7 +5,9 @@ This project is released to [Maven Central](https://search.maven.org/artifact/co
 ### Prerequisites
 - JDK 8 is installed, `$JAVA_HOME` is set, and `$JAVA_HOME/bin` is added to your `$PATH`
 - Git 2.0+ is installed (e.g. `brew install git`) 
-- Maven **3.3.9+** is installed and `mvn` is available in your `$PATH`
+- Maven **3.3.9+** is installed and `mvn` is available in your `$PATH`.
+- `SSH Public Key` - If you do not have a SSH public key yet, generate one by following the steps at https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key.
+- Visit https://github.com/settings/keys and upload your SSH public key.
 - The `gpg2` encryption client is installed and in your path (e.g. `brew install gpg2`).
 - You have [both created and distributed your GPG keys](http://central.sonatype.org/pages/working-with-pgp-signatures.html) (note that if you used `brew install gpg2` as recommended, the executable for these commands is `gpg2` and _not_ `gpg`).
 - You have [created a Sonatype OSS issues account](https://issues.sonatype.org/secure/Signup!default.jspa)
@@ -77,9 +79,6 @@ chmod go-rwx $HOME/.m2/settings.xml
     <!-- any others: -->
 </activeProfiles>
 ```
-
-- Upload your SSH public key to GitHub. If you do not have a SSH public key yet, generate one by following the steps at https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key.
-- Visit https://github.com/settings/keys and upload your SSH public key.
 
 ## Pre Release
 
