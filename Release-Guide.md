@@ -1,6 +1,6 @@
 This page describes the steps required to publish a new final release of the Okta Java SDK.
 
-This project is released to Maven Central according to the [Sonatype OSS Maven Repository Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide).
+This project is released to [Maven Central](https://search.maven.org/artifact/com.okta.sdk/okta-sdk-root) according to the [Sonatype OSS Maven Repository Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide).
 
 ### Prerequisites
 - JDK 8 is installed, `$JAVA_HOME` is set, and `$JAVA_HOME/bin` is added to your `$PATH`
