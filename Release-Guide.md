@@ -130,7 +130,7 @@ Project Documentation update is now fully automated.
 
 - Visit https://github.com/okta/okta-sdk-java/tree/okta-sdk-root-1.6.0/ (replace the tag version at the end with yours) and ensure that the `maven-central` label reflects the released tag version. Again, this will be not be reflected immediately and you have to wait for 2 to 3 hours for this to be synchronized.
 
-### 3. Email Okta DevEx Engineering Team (eng_devex@okta.com)
+### 3. Email Okta DevEx Engineering Team
 
 Notify them about the release. The email should contain the following information:
 
