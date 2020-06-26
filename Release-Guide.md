@@ -94,7 +94,12 @@ chmod go-rwx $HOME/.m2/settings.xml
 ```bash
 mvn release:prepare -DdryRun=true
 ```
-Note that this step would not produce any .release files or any other unnecessary temporary files related to release as it is just a dry run.
+Note that this step would not produce any .release files.
+
+To cleanup after the dry-run, use:
+```bash
+mvn release:clean
+```
 
 ## Perform the Release
 
