@@ -65,6 +65,8 @@ NOTE these environment variables are ONLY available for pull requests made from 
 
 - `OKTA_CLIENT_ORGURL` - The Org URL of the Okta tenant used for ITs
 - `OKTA_CLIENT_TOKEN` - The API token associated with the Okta tenant used for ITs
+- `OKTA_CLIENT_CONNECTIONTIMEOUT` - The SDK client timeout in seconds.
+- `OKTA_IT_OPERATION_DELAY` - The delay between ITs API operations (to avoid backend API flakiness)
 
 Misc
 ----
