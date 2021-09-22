@@ -51,22 +51,20 @@ This project uses [Travis-CI](https://travis-ci.org/okta/okta-sdk-java), which m
     **NOTE:** Due to the nature of this scan, false positives are detected, so a failing build may just require an suppression setting in `src/owasp-suppression.xml`
 
 2. Pull Request from outside this repository
-    ITs will be skip as Travis secrets are NOT included for branches outside of this repository
+    ITs will be skipped as Travis secrets are NOT included for branches outside of this repository
 
 3. Pull Requests from within this repository
     ITs will be run, this is equivalent to running a `-Pci` build mentioned above
 
 4. Master builds
-    Once a PR or other push happens to master a SNAPSHOTs are published to oss.sonatype.org, and javadocs are published to: https://developer.okta.com/okta-sdk-java/development/apidocs/
+    Once a PR or other push happens to master ~~a SNAPSHOTs are published to oss.sonatype.org, and~~ javadocs are published to: https://developer.okta.com/okta-sdk-java/development/apidocs/
 
 #### CI Environment Variables
 
 NOTE these environment variables are ONLY available for pull requests made from with this repository
 
-- `OSSRH_USERNAME` - oss.sonatype.org username/keyId
-- `OSSRH_SECRET` - oss.sonatype.org password/apiToken
-- `OKTA_CLIENT_ORGURL` - The org URL of the Okta tenant used for ITs
-- `OKTA_CLIENT_TOKEN` - The API token associated with the Okta tenant used for the ITs
+- `OKTA_CLIENT_ORGURL` - The Org URL of the Okta tenant used for ITs
+- `OKTA_CLIENT_TOKEN` - The API token associated with the Okta tenant used for ITs
 
 Misc
 ----
