@@ -57,7 +57,7 @@ This project uses [Travis-CI](https://travis-ci.org/okta/okta-sdk-java), which m
     ITs will be run, this is equivalent to running a `-Pci` build mentioned above
 
 4. Master builds
-    Once a PR or other push happens to master ~~a SNAPSHOTs are published to oss.sonatype.org, and~~ javadocs are published to: https://developer.okta.com/okta-sdk-java/development/apidocs/
+    Once a PR or other push happens to master, javadocs are published to: https://developer.okta.com/okta-sdk-java/development/apidocs/
 
 #### CI Environment Variables
 
