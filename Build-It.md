@@ -11,6 +11,7 @@ Local Builds
 If you want to build locally, simply clone the project and run `mvn install` (just like any other Maven based project).
 
 A few things to note:
+- We use OpenAPI to generate the source classes. [@okta/openapi](https://www.npmjs.com/package/@okta/openapi) would be installed from `npm` during the build. Therefore, you have to **install Node.js** on your machine first.
 - The default build will also include running Integration Tests that require a connection to a live server
   - You can skip the ITs by adding `-DskipITs` the command line.
   - To run the ITs you can simply configure the build with an `~/.okta/okta.yaml` file, environment variables, or Java system properties. See [Client properties references](Creating-a-Client#additional-properties).
